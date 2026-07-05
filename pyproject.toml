@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formosa-ledger"
+version = "0.1.0"
+description = "A dual-view (financial / tax) double-entry accounting engine implementing Taiwan tax rules."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-only" }
+authors = [{ name = "Core Awakening AI Tech", email = "max@coreawakening.ai" }]
+keywords = ["accounting", "double-entry", "bookkeeping", "taiwan", "tax", "ledger"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+# The engine core has zero runtime dependencies (standard library only).
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed for the worked ORM example in formosa_ledger.service.
+orm = ["sqlalchemy>=2.0"]
+
+[project.urls]
+Homepage = "https://coreawakening.ai/"
+
+[tool.setuptools]
+packages = ["formosa_ledger"]
