@@ -25,10 +25,19 @@ class Asset:
 
 
 def _months_in_service(in_service: date, as_of: date) -> int:
-    """Number of depreciable months (counting the in-service month), 0 if not yet in service."""
+    """Number of full depreciable months as of ``as_of``, 0 if not yet in service.
+
+    Mid-month convention: an asset placed in service on the 1st depreciates for
+    the whole of that month; one placed in service later in the month begins the
+    following month (the partial first month is not charged). This avoids
+    charging a full month's depreciation for a fractional first month.
+    """
     if as_of < in_service:
         return 0
-    return (as_of.year - in_service.year) * 12 + (as_of.month - in_service.month) + 1
+    months = (as_of.year - in_service.year) * 12 + (as_of.month - in_service.month) + 1
+    if in_service.day > 1:
+        months -= 1  # in service mid-month: first (partial) month not charged
+    return months
 
 
 def accumulated_depreciation(asset: Asset, as_of: date, view: str = "financial") -> int:
