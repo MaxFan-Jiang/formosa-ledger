@@ -4,11 +4,13 @@
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-A dual-view (financial / tax) double-entry accounting engine that implements
-Taiwan tax rules. Turn a stream of transactions into a balance sheet and an
-income statement that always balance — computed two ways, under financial
-accounting standards and under tax law, with the difference produced by rules
-rather than by hand.
+A **Taiwan tax-law rule engine** for small-company accounting. The statute is
+encoded as citable rules, and the same stream of transactions is posted two
+ways — under financial-accounting standards and under tax law — producing a
+balance sheet and an income statement that always balance, with the difference
+between the two views produced by rules rather than by hand. Double-entry
+bookkeeping is the mechanism; the tax law encoded as a deterministic, auditable
+rule set is the point.
 
 繁體中文說明見 [README.zh-TW.md](README.zh-TW.md)。
 
@@ -38,6 +40,15 @@ rather than by hand.
   flow statement. It is the accounting *core*, not a product around it.
 - **Not audited or certified.** It is a reference implementation whose reasoning
   is documented (see the ADRs), not a certified accounting package.
+
+## Designed to sit under an AI advisor
+
+An LLM that answers tax questions should not be inventing the numbers. This
+engine computes them deterministically — every figure traceable to a posting,
+every rule to a statute — so a model's job is to explain and cite, never to
+guess. The engine is the part that has to be correct; the model is the part that
+has to be fluent. Zero runtime dependencies and no network calls mean it drops
+into that role without pulling a framework or phoning home.
 
 ## Engineering highlights
 
